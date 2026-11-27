@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohd Rihan Portfolio</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<style>
+:root{--bg:#fff;--text:#111;--sub:#666;--card:rgba(255,255,255,.93);--line:#e6e6e6;--chip:#fff;--glass:rgba(255,255,255,.22);--glass-on:rgba(255,255,255,.4);--glass-line:rgba(0,0,0,.08);--sh1:rgba(0,0,0,.04);--sh2:rgba(0,0,0,.08);--sh3:rgba(0,0,0,.08);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#000;--text:#f2f2f2;--sub:#9a9a9a;--card:rgba(14,14,18,.88);--line:#2a2a30;--chip:#0b0b0e;--glass:rgba(255,255,255,.08);--glass-on:rgba(255,255,255,.16);--glass-line:rgba(255,255,255,.14);--sh1:rgba(0,0,0,.4);--sh2:rgba(0,0,0,.5);--sh3:rgba(0,0,0,.6);color-scheme:dark}
+html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hero{transition:opacity 1s ease .2s;position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;color:var(--text)}
+.hero p{margin:0;color:var(--sub);font-size:clamp(1rem,2.4vw,1.25rem)}
+.hero h1{margin:.15em 0;font-size:clamp(2.4rem,8vw,5rem);letter-spacing:-.03em}
+.avatar{width:clamp(110px,min(22vw,24vh),190px);margin-top:14px;animation:bob 4.5s ease-in-out infinite;}
+.avatar svg{display:block;width:100%;height:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.orbit{transform-origin:100px 100px;animation:spin 16s linear infinite}
+.shield{transform-origin:100px 100px;animation:glow 3.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+body:not(.ready) .hero,body:not(.ready) .nav{opacity:0;pointer-events:none}
+#greet{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:4;pointer-events:none;color:var(--text);font-weight:600;letter-spacing:-.02em;font-size:clamp(2.8rem,11vw,6.5rem);text-align:center;transition:opacity .7s ease}
+#greet.out{opacity:0}
+#greet.in{animation:gin .3s ease-out}
+@keyframes gin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#theme{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:16px;z-index:5;width:88px;height:42px;padding:0;border:0;border-radius:99px;cursor:pointer;background:#ececec;box-shadow:inset 0 3px 6px rgba(0,0,0,.28),inset 0 -1px 2px rgba(255,255,255,.9),0 1px 0 rgba(255,255,255,.9);transition:background .35s,box-shadow .35s}
+:root[data-theme=dark] #theme{background:#1c1e21;box-shadow:inset 0 3px 7px rgba(0,0,0,.8),inset 0 -1px 1px rgba(255,255,255,.07),0 0 0 1px rgba(255,255,255,.12)}
+#theme .knob{position:absolute;top:4px;left:4px;width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#fbfbfb,#d9d9d9);box-shadow:0 3px 7px rgba(0,0,0,.35),inset 0 1px 1px #fff;transform:translateX(46px);transition:transform .35s cubic-bezier(.5,0,.2,1)}
+:root[data-theme=dark] #theme .knob{transform:none;background:linear-gradient(145deg,#f1f1f1,#c4c4c4)}
+#theme .ti{position:absolute;top:10px;width:22px;height:22px;transition:opacity .3s}
+#theme .sun{left:14px;opacity:1}
+#theme .moon{right:14px;opacity:0}
+:root[data-theme=dark] #theme .sun{opacity:0}
+:root[data-theme=dark] #theme .moon{opacity:1}
+#theme:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.panel p .ic{margin-right:.35em}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.orbit2{transform-origin:100px 100px;animation:spin 22s linear infinite reverse}
+.bar{transform-box:fill-box;transform-origin:50% 100%;animation:bar 1.1s ease-in-out infinite}
+@keyframes bar{0%,100%{transform:scaleY(.4);opacity:.65}50%{transform:scaleY(1);opacity:1}}
+@media (prefers-reduced-motion: reduce){.avatar,.orbit,.orbit2,.shield,.eye,.bar{animation:none}}
+.nav{transition:opacity 1s ease .4s;position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 16px;z-index:3}
+.nav button{pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:78px;padding:12px 14px;background:var(--glass);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);border:1px solid var(--glass-line);border-radius:14px;color:var(--text);font-weight:500;font-size:.85rem;font-family:inherit;box-shadow:0 2px 10px var(--sh1);transition:transform .2s,box-shadow .2s,background .2s}
+.nav button span{font-size:1.2rem;display:flex}
+.nav button:hover,.nav button.on{transform:translateY(-3px);background:var(--glass-on);box-shadow:0 8px 20px var(--sh2)}
+.panel{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);width:min(660px,calc(100% - 32px));max-height:58vh;overflow-y:auto;touch-action:pan-y;box-sizing:border-box;padding:24px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 50px var(--sh3);color:var(--text);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;z-index:2}
+.panel.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.panel h2{margin:0 0 10px;font-size:1.4rem;letter-spacing:-.02em}
+.panel p{margin:0 0 10px;line-height:1.6;color:var(--sub)}
+.cards{display:grid;gap:12px}
+.card{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--chip)}
+.card h3{margin:0 0 4px;font-size:1rem}.card p{margin:0;font-size:.92rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tags i{font-style:normal;font-size:.82rem;padding:5px 11px;border:1px solid var(--line);border-radius:99px;background:var(--chip);color:var(--text)}
+.panel a{color:var(--text);font-weight:600}
+.close{position:absolute;top:12px;right:14px;border:0;background:none;font-size:1.3rem;cursor:pointer;color:var(--sub)}
+.nav button{white-space:nowrap}
+@media (max-width:560px){
+.hero{padding-bottom:110px;box-sizing:border-box}
+.nav{flex-wrap:nowrap;gap:8px;padding:0 12px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1 1 0;min-width:0;padding:10px 4px;gap:4px;font-size:.72rem;border-radius:12px}
+.nav button span{font-size:1.05rem}
+.nav button:hover,.nav button.on{transform:translateY(-2px)}
+.panel{bottom:calc(92px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);max-height:min(46vh,calc(100dvh - 240px));padding:20px 18px;border-radius:20px}
+.panel h2{font-size:1.25rem}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M9 2v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+</defs></svg>
+<canvas id="c"></canvas>
+<button id="theme" role="switch" aria-checked="true" aria-label="Dark theme" title="Switch theme"><svg class="ti sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="#f7b23b"/><g stroke="#f7b23b" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M5.1 18.9l1.7-1.7M17.2 6.8l1.7-1.7"/></g></svg><svg class="ti moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.2a7.2 7.2 0 1 0 9.8 9.8 8.4 8.4 0 0 1-9.8-9.8z" fill="#f7b23b"/><path d="M18.2 3.4l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z" fill="#f7b23b"/></svg><span class="knob"></span></button>
+<div id="greet" aria-hidden="true"></div>
+<div class="hero"><p>Hey, I’m Mohd Rihan <svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg></p><h1>Cyber Security</h1><div class="avatar" id="avatar"><svg viewBox="0 0 200 200" role="img" aria-label="Cyber sentinel robot whose glowing eyes follow your cursor"><defs><radialGradient id="disc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#1b2a4a"/><stop offset=".7" stop-color="#0d1526"/></radialGradient><radialGradient id="lens" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#0f1729"/><stop offset=".75" stop-color="#060a14"/></radialGradient><radialGradient id="halo"><stop offset="0" stop-color="#4cc9f0" stop-opacity=".55"/><stop offset="1" stop-color="#4cc9f0" stop-opacity="0"/></radialGradient><radialGradient id="pup"><stop offset="0" stop-color="#bff3ff"/><stop offset=".55" stop-color="#4cc9f0"/><stop offset="1" stop-color="#0b4e66"/></radialGradient><linearGradient id="cy" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4cc9f0"/><stop offset="1" stop-color="#bff3ff"/></linearGradient><clipPath id="lc1"><circle cx="76" cy="84" r="23"/></clipPath><clipPath id="lc2"><circle cx="124" cy="84" r="23"/></clipPath></defs><circle class="orbit" cx="100" cy="100" r="94" fill="none" stroke="#4cc9f0" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="4 6" stroke-linecap="round"/><circle class="orbit2" cx="100" cy="100" r="84" fill="none" stroke="#9d7bff" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="3 7" stroke-linecap="round"/><g id="sent"><circle cx="100" cy="100" r="70" fill="url(#disc)" stroke="#4cc9f0" stroke-opacity=".6" stroke-width="2"/><circle cx="100" cy="100" r="76" fill="none" stroke="#4cc9f0" stroke-opacity=".08" stroke-width="6"/><circle cx="100" cy="100" r="82" fill="none" stroke="#4cc9f0" stroke-opacity=".05" stroke-width="8"/><circle class="eyew" cx="76" cy="84" r="24" fill="url(#lens)" stroke="#4cc9f0" stroke-opacity=".45"/><circle class="eyew" cx="124" cy="84" r="24" fill="url(#lens)" stroke="#4cc9f0" stroke-opacity=".45"/><g clip-path="url(#lc1)"><g class="pupil"><circle cx="76" cy="84" r="15" fill="url(#halo)"/><circle cx="76" cy="84" r="8.5" fill="url(#pup)"/></g></g><g clip-path="url(#lc2)"><g class="pupil"><circle cx="124" cy="84" r="15" fill="url(#halo)"/><circle cx="124" cy="84" r="8.5" fill="url(#pup)"/></g></g><rect class="bar" style="animation-delay:0.00s" x="69.5" y="136" width="6" height="10" rx="3" fill="url(#cy)"/><rect class="bar" style="animation-delay:0.12s" x="80.5" y="125" width="6" height="21" rx="3" fill="url(#cy)"/><rect class="bar" style="animation-delay:0.24s" x="91.5" y="132" width="6" height="14" rx="3" fill="url(#cy)"/><rect class="bar" style="animation-delay:0.36s" x="102.5" y="121" width="6" height="25" rx="3" fill="url(#cy)"/><rect class="bar" style="animation-delay:0.48s" x="113.5" y="130.5" width="6" height="15.5" rx="3" fill="url(#cy)"/><rect class="bar" style="animation-delay:0.60s" x="124.5" y="137" width="6" height="9" rx="3" fill="url(#cy)"/></g></svg></div></div>
+<nav class="nav"><button data-p="me"><span><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span>About Me</button><button data-p="projects"><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span>Projects</button><button data-p="skills"><span><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg></span>Skills</button><button data-p="contact"><span><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>Contact</button></nav>
+<section class="panel" id="me"><button class="close" aria-label="Close">×</button><h2>About Me</h2><p>Final-year B.Tech Cyber Security student at Poornima University (2023–2027) with a strong interest in penetration testing, web vulnerability assessment, network security, and building custom security tools. Experienced with Kali Linux, OWASP Top 10 vulnerabilities, and AI-assisted security tools like PentestGPT, with a Top 5% rank on TryHackMe.</p></section>
+<!-- <section class="panel" id="projects"><button class="close" aria-label="Close">×</button><h2>Projects</h2><div class="cards"><div class="card"><h3><a href="">SecureWatch (Python, FastAPI)</a></h3><p>Web vulnerability assessment platform for automated security testing and risk management. Automated detection of SQL Injection, XSS, and security misconfigurations using OWASP ZAP, with risk-based vulnerability prioritization and actionable remediation recommendations.</p></div><div class="card"><h3><a href="">WordPro (Python, File Handling)</a></h3><p>Personalized wordlist generator using names, birthdates, years, and keywords. Implemented string manipulation and combination logic to generate customized password dictionaries and assess password vulnerabilities by identifying predictable patterns.</p></div><div class="card"><h3><a href="">PortProbe (Python, Shell)</a></h3><p>Network reconnaissance tool to scan open TCP and UDP ports using Nmap. Built modular service handlers for FTP, Telnet, SMTP, HTTP, DNS, and Kerberos using multiprocessing, with automated vulnerability analysis and actionable attack recommendations.</p></div></div></section> -->
+<!-- <section class="panel" id="projects"><button class="close" aria-label="Close">×</button><h2>Projects</h2><div class="cards"><div class="card"><h3><a href="https://github.com/Sameer-2904/IDS" target="_blank" rel="noopener">Network Intrusion Detection System</a></h3><p>Real-time monitor that detects port scans, brute-force logins and DoS patterns, with a Flask alert dashboard.</p></div><div class="card"><h3><a href="https://github.com/Sameer-2904/Secure-Authentication-System-With-MFA" target="_blank" rel="noopener">Secure Authentication System with MFA</a></h3><p>Flask auth service with JWT, TOTP-based MFA, secure password hashing and session management.</p></div><div class="card"><h3><a href="https://github.com/Sameer-2904/Smart-City-Mobility-Intelligence-Platform" target="_blank" rel="noopener">Smart City Mobility Intelligence Platform</a></h3><p>Power BI dashboard combining 5 datasets for traffic, transit, weather, emissions and parking insights.</p></div><div class="card"><h3><a href="https://sameer-2904.github.io/Dine-Luxe/" target="_blank" rel="noopener">Dine-Luxe</a></h3><p>Full-stack restaurant discovery platform with a React frontend and Flask backend.</p></div></div></section> -->
+<section class="panel" id="projects"><button class="close" aria-label="Close">×</button><h2>Projects</h2><div class="cards"><div class="card"><h3><a href="">SecureWatch</a></h3><p>Automated web vulnerability scanner using OWASP ZAP with FastAPI and risk prioritization[cite: 3].</p></div><div class="card"><h3><a href="">WordPro</a></h3><p>Python wordlist generator creating custom password dictionaries from personal details and patterns[cite: 3].</p></div><div class="card"><h3><a href="">PortProbe</a></h3><p>Multi-processed Nmap port scanner and service enumerator with automated vulnerability insights[cite: 3].</p></div></div></section>
+<section class="panel" id="skills"><button class="close" aria-label="Close">×</button><h2>Skills</h2><div class="tags"><i>Network Security</i><i>Penetration Testing</i><i>Ethical Hacking</i><i>Linux</i><i>Wireshark</i><i>Nmap</i><i>Burp Suite</i><i>Python</i><i>OWASP ZAP</i><i>Incident Response</i></div></section>
+<section class="panel" id="contact"><button class="close" aria-label="Close">×</button><h2>Contact</h2><p>If you want to talk to me or want to work with me then, reach:</p><p><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> <a href="mailto:mrihankhan725@gmail.com">mrihankhan725@gmail.com</a></p><p><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> <a href="tel:+917877425420">+91 7877425429</a></p><p><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg> <a href="https://www.linkedin.com/in/mohd-rihan-qureshi-7a601b2b9/" target="_blank" rel="noopener">LinkedIn</a></p><p><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg> <a href="https://sameer-2904.github.io/Portfolio/" target="_blank" rel="noopener">Portfolio</a></p></section>
+<script>
+const c=document.getElementById('c'),gl=c.getContext('webgl2',{alpha:false});
+if(!gl||!gl.getExtension('EXT_color_buffer_float')){document.querySelector('.hero p').textContent='WebGL2 supported nahi hai is browser mein';throw 0}
+const dark=()=>document.documentElement.dataset.theme==="dark";
+const VS=`#version 300 es
+out vec2 v;void main(){v=vec2(gl_VertexID&1,gl_VertexID>>1);gl_Position=vec4(v*2.-1.,0,1);}`;
+const H='#version 300 es\nprecision highp float;in vec2 v;out vec4 o;';
+const S={
+splat:'uniform sampler2D uS;uniform vec3 col;uniform vec2 pt;uniform float r,ar;void main(){vec2 p=v-pt;p.x*=ar;o=texture(uS,v)+vec4(col*exp(-dot(p,p)/r),1.);}',
+adv:'uniform sampler2D uV,uS;uniform vec2 t;uniform float dt,d;void main(){o=texture(uS,v-dt*texture(uV,v).xy*t)/(1.+d*dt);}',
+curl:'uniform sampler2D uV;uniform vec2 t;void main(){float L=texture(uV,v-vec2(t.x,0)).y,R=texture(uV,v+vec2(t.x,0)).y,T=texture(uV,v+vec2(0,t.y)).x,B=texture(uV,v-vec2(0,t.y)).x;o=vec4(.5*(R-L-T+B),0,0,1);}',
+vort:'uniform sampler2D uV,uC;uniform vec2 t;uniform float curl,dt;void main(){float L=texture(uC,v-vec2(t.x,0)).x,R=texture(uC,v+vec2(t.x,0)).x,T=texture(uC,v+vec2(0,t.y)).x,B=texture(uC,v-vec2(0,t.y)).x,C=texture(uC,v).x;vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+1e-4;f*=curl*C;f.y*=-1.;o=vec4(clamp(texture(uV,v).xy+f*dt,-1000.,1000.),0,1);}',
+div:'uniform sampler2D uV;uniform vec2 t;void main(){float L=texture(uV,v-vec2(t.x,0)).x,R=texture(uV,v+vec2(t.x,0)).x,T=texture(uV,v+vec2(0,t.y)).y,B=texture(uV,v-vec2(0,t.y)).y;vec2 C=texture(uV,v).xy;if(v.x-t.x<0.)L=-C.x;if(v.x+t.x>1.)R=-C.x;if(v.y+t.y>1.)T=-C.y;if(v.y-t.y<0.)B=-C.y;o=vec4(.5*(R-L+T-B),0,0,1);}',
+clr:'uniform sampler2D uP;uniform float val;void main(){o=val*texture(uP,v);}',
+jac:'uniform sampler2D uP,uD;uniform vec2 t;void main(){float L=texture(uP,v-vec2(t.x,0)).x,R=texture(uP,v+vec2(t.x,0)).x,T=texture(uP,v+vec2(0,t.y)).x,B=texture(uP,v-vec2(0,t.y)).x;o=vec4((L+R+B+T-texture(uD,v).x)*.25,0,0,1);}',
+grad:'uniform sampler2D uP,uV;uniform vec2 t;void main(){float L=texture(uP,v-vec2(t.x,0)).x,R=texture(uP,v+vec2(t.x,0)).x,T=texture(uP,v+vec2(0,t.y)).x,B=texture(uP,v-vec2(0,t.y)).x;o=vec4(texture(uV,v).xy-vec2(R-L,T-B),0,1);}',
+show:'uniform sampler2D uS;uniform vec3 bg;void main(){vec3 c=texture(uS,v).rgb;float m=max(c.r,max(c.g,c.b));float a=1.-exp(-1.3*m);o=vec4(mix(bg,c/max(m,1e-4),a),1.);}'
+};
+const P={};
+function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x}
+for(const k in S){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,H+S[k]));gl.linkProgram(p);P[k]=p}
+let cw,ch;
+function run(n,u,t){const p=P[n];gl.useProgram(p);let k=0;
+ for(const key in u){const val=u[key],l=gl.getUniformLocation(p,key);
+  if(val&&val.tex){gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,val.tex);gl.uniform1i(l,k++)}
+  else if(typeof val==='number')gl.uniform1f(l,val);
+  else if(val.length===2)gl.uniform2fv(l,val);else gl.uniform3fv(l,val)}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,t?t.fbo:null);gl.viewport(0,0,t?t.w:cw,t?t.h:ch);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+function fbo(w,h){const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null);
+ const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+ gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);return{tex,fbo:f,w,h}}
+function dbl(w,h){const d={r:fbo(w,h),w:fbo(w,h),swap(){[d.r,d.w]=[d.w,d.r]}};return d}
+let vel,dye,pr,cur,dv,vt,dt_;
+function res(a,s){return a>1?[Math.round(s*a),s]:[s,Math.round(s/a)]}
+function init(){const d=Math.min(devicePixelRatio||1,1.5);cw=c.width=Math.round(innerWidth*d);ch=c.height=Math.round(innerHeight*d);
+ const a=cw/ch,[sw,sh_]=res(a,128),[dw,dh]=res(a,768);
+ vel=dbl(sw,sh_);pr=dbl(sw,sh_);cur=fbo(sw,sh_);dv=fbo(sw,sh_);dye=dbl(dw,dh);vt=[1/sw,1/sh_]}
+init();addEventListener('resize',init);
+function hsv(h){const i=Math.floor(h*6),f=h*6-i,q=1-f;return[[1,f,0],[q,1,0],[0,1,f],[0,q,1],[f,0,1],[1,0,q]][i%6]}
+function splat(x,y,dx,dy,col){const a=cw/ch,r=a>1?.006*a:.006;
+ run('splat',{uS:vel.r,col:[dx*1800,dy*1800,0],pt:[x,y],r,ar:a},vel.w);vel.swap();
+ run('splat',{uS:dye.r,col:col.map(v=>v*.09),pt:[x,y],r,ar:a},dye.w);dye.swap()}
+let lx=null,ly=0,hue=Math.random();
+function move(px,py){const x=px/innerWidth,y=1-py/innerHeight;
+ if(lx!==null){const dx=x-lx,dy=y-ly;if(dx||dy){hue=(hue+.004)%1;splat(x,y,dx,dy,hsv(hue))}}lx=x;ly=y}
+addEventListener('pointermove',e=>{demo=false;move(e.clientX,e.clientY)});
+addEventListener('pointerleave',()=>lx=null);
+let demo=true,t0=performance.now(),last=t0;
+function frame(now){const dt=Math.min((now-last)/1000,.0167)*.6;last=now;
+ if(demo){const s=(now-t0)/1000;if(s>3.5)demo=false;else move(innerWidth*(.5+.38*Math.sin(s*1.8)),innerHeight*(.5+.22*Math.sin(s*2.7+1)))}
+ run('curl',{uV:vel.r,t:vt},cur);
+ run('vort',{uV:vel.r,uC:cur,t:vt,curl:4,dt},vel.w);vel.swap();
+ run('div',{uV:vel.r,t:vt},dv);
+ run('clr',{uP:pr.r,val:.8},pr.w);pr.swap();
+ for(let i=0;i<20;i++){run('jac',{uP:pr.r,uD:dv,t:vt},pr.w);pr.swap()}
+ run('grad',{uP:pr.r,uV:vel.r,t:vt},vel.w);vel.swap();
+ run('adv',{uV:vel.r,uS:vel.r,t:vt,dt,d:.8},vel.w);vel.swap();
+ run('adv',{uV:vel.r,uS:dye.r,t:vt,dt,d:1.6},dye.w);dye.swap();
+ run('show',{uS:dye.r,bg:dark()?[0,0,0]:[1,1,1]});
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+const btns=[...document.querySelectorAll('.nav button')],pans=[...document.querySelectorAll('.panel')];
+function openP(id){pans.forEach(p=>p.classList.toggle('on',p.id===id));btns.forEach(b=>b.classList.toggle('on',b.dataset.p===id))}
+btns.forEach(b=>b.addEventListener('click',()=>openP(b.classList.contains('on')?'':b.dataset.p)));
+document.querySelectorAll('.close').forEach(x=>x.addEventListener('click',()=>openP('')));
+addEventListener('keydown',e=>{if(e.key==='Escape')openP('')});
+const G=['Hello','नमस्ते','खम्मा घणी सा','Hola','Bonjour','こんにちは','你好','안녕하세요','Ciao','مرحبا','Привет','Olá','வணக்கம்'],gr=document.getElementById('greet');let gi=0;
+function nextG(){if(gi>=G.length){gr.classList.add('out');document.body.classList.add('ready');return}
+ gr.textContent=G[gi++];gr.classList.remove('in');void gr.offsetWidth;gr.classList.add('in');setTimeout(nextG,380)}
+nextG();
+const tb=document.getElementById('theme');
+function paintT(){tb.setAttribute('aria-checked',dark())}
+paintT();
+tb.addEventListener('click',()=>{const n=dark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}paintT()});
+const eyeW=[...document.querySelectorAll('#avatar .eyew')],pupils=[...document.querySelectorAll('#avatar .pupil')],sent=document.getElementById('sent');
+let tx=innerWidth/2,ty=innerHeight/2,cen=[[0,0],[0,0]],fr=0;const E=[[0,0],[0,0]],D=[0,0];
+function measure(){cen=eyeW.map(e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]})}
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});
+addEventListener('resize',measure);addEventListener('scroll',measure,{passive:true});
+function tick(){if(fr++%20===0)measure();
+ for(let i=0;i<2;i++){const dx=tx-cen[i][0],dy=ty-cen[i][1],d=Math.hypot(dx,dy)||1,m=Math.min(1,d/160)*11,e=E[i];
+  e[0]+=(dx/d*m-e[0])*.3;e[1]+=(dy/d*m-e[1])*.3;
+  pupils[i].style.transform='translate('+e[0].toFixed(2)+'px,'+e[1].toFixed(2)+'px)'}
+ D[0]+=((tx/innerWidth*2-1)*4-D[0])*.18;D[1]+=((ty/innerHeight*2-1)*4-D[1])*.18;
+ sent.style.transform='translate('+D[0].toFixed(2)+'px,'+D[1].toFixed(2)+'px)';
+ requestAnimationFrame(tick)}
+measure();requestAnimationFrame(tick);
+</script>
+</body>
+</html>
